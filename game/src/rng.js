@@ -1,0 +1,3 @@
+export function mulberry32(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+export function makeNoise(rng){const table=Array.from({length:256},rng);return(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,s=t=>t*t*(3-2*t),v=(a,b)=>table[((a&255)*17+(b&255)*29)&255];return (v(ix,iy)*(1-s(fx))+v(ix+1,iy)*s(fx))*(1-s(fy))+(v(ix,iy+1)*(1-s(fx))+v(ix+1,iy+1)*s(fx))*s(fy)}}
+export function fbm(noise,x,y){let total=0,amp=.55,norm=0;for(let i=0;i<4;i++){total+=noise(x,y)*amp;norm+=amp;x*=2.03;y*=2.03;amp*=.5}return total/norm}
